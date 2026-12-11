@@ -1,62 +1,73 @@
 # RGIS
 
-RGIS é uma interface de Sistema de Informação Geográfica (SIG) desenvolvida em R, utilizando o Shiny para criar aplicações web interativas. Esta aplicação permite aos usuários visualizar e interagir com dados geoespaciais de forma intuitiva.
+Visualizador de camadas geoespaciais em R, feito com Shiny e leaflet.
 
-## Funcionalidades
+Carrega ocorrências em CSV, rasters contínuos e camadas vetoriais, reprojeta tudo
+para WGS84 e desenha sobre basemaps, com estilo ajustável e ferramentas de medição
+e desenho. Feito para quem trabalha com dados de biodiversidade e modelagem de
+distribuição de espécies e não quer abrir um SIG de desktop só para olhar um
+resultado.
 
-- Visualização de dados geoespaciais.
-- Interatividade com mapas e camadas de dados.
-- Carregamento e manipulação de diferentes formatos de dados geográficos.
-
-## Estrutura do Projeto
-
-- **global.R**: Configurações globais e carregamento de pacotes.
-- **server.R**: Lógica do servidor para processamento de dados e respostas às interações do usuário.
-- **ui.R**: Definição da interface do usuário, incluindo layouts e elementos interativos.
-- **Exemplos**: Exemplos de dados e scripts para demonstração das funcionalidades.
-
-## Requisitos
-
-- R instalado (versão 4.0 ou superior recomendada).
-- Pacote Shiny instalado.
+> **Status**: em reconstrução. O plano, o que já está pronto e o que falta estão
+> em [ROADMAP.md](ROADMAP.md). A versão publicada em 2021 não roda mais, porque o
+> `rgdal` saiu do CRAN.
 
 ## Instalação
 
-1. Clone este repositório:
+```r
+# install.packages("remotes")
+remotes::install_github("diogosbr/RGIS", ref = "dev")
+```
 
-   ```bash
-   git clone https://github.com/diogosbr/RGIS.git
-   ```
-
-2. Navegue até o diretório do projeto:
-
-   ```bash
-   cd RGIS
-   ```
-
-3. Instale os pacotes necessários no R:
-
-   ```R
-   install.packages("shiny")
-   # Instale outros pacotes conforme necessário
-   ```
+O `ref = "dev"` é necessário enquanto o branch padrão do repositório ainda aponta
+para a versão de 2021, que não roda.
 
 ## Uso
 
-1. Abra uma sessão R no diretório do projeto.
-2. Execute a aplicação Shiny:
+```r
+RGIS::run_app()
+```
 
-   ```R
-   library(shiny)
-   runApp()
-   ```
+O app abre no navegador. Cada aba trata um tipo de dado:
 
-3. A aplicação será aberta em seu navegador padrão, permitindo a interação com os dados geoespaciais.
+- **CSV**: tabela de pontos com uma coluna de longitude e uma de latitude, em
+  graus decimais.
+- **Raster**: GeoTIFF contínuo de uma banda, com CRS definido.
+- **Vetor**: shapefile, GeoPackage, GeoJSON ou KML, com CRS definido. Polígonos,
+  linhas e pontos.
 
-## Contribuição
+Para aumentar o limite de upload:
 
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou enviar pull requests para melhorias e correções.
+```r
+RGIS::run_app(max_upload_mb = 100)
+```
+
+## Requisitos
+
+R 4.1 ou superior. As dependências espaciais são `sf` e `terra`, que precisam de
+GDAL, GEOS e PROJ instalados no sistema. Em Ubuntu e Debian:
+
+```sh
+sudo apt install libgdal-dev libgeos-dev libproj-dev libudunits2-dev
+```
+
+## Deploy
+
+O `app.R` na raiz existe para as plataformas de deploy, que procuram esse arquivo.
+O `rsconnect` precisa saber de onde vem o próprio RGIS, então instale a partir do
+GitHub antes de publicar. Se o pacote estiver instalado do fonte local, o deploy
+falha com "Unable to determine the source of package RGIS":
+
+```r
+remotes::install_github("diogosbr/RGIS")
+rsconnect::deployApp()
+```
+
+## Contribuindo
+
+O [ROADMAP.md](ROADMAP.md) traz a lista essencial do v1.0 e a lista de desejos, em
+ordem de prioridade. O desenvolvimento acontece no branch `dev`.
 
 ## Licença
 
-Este projeto está licenciado sob a [MIT License](LICENSE).
+GPL-3.

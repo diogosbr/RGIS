@@ -2,3 +2,17 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# registro de deploy (contem dados da conta)
+rsconnect/
+
+# dados originais, grandes demais para versionar.
+# Os derivados pequenos ficam em inst/extdata/ e esses sao versionados.
+data-raw/*
+!data-raw/README.md
+
+# renv
+renv/library/
+renv/local/
+renv/staging/
+
